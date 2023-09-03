@@ -59,4 +59,16 @@ We will observe that we are importing two libraries `react` & `react-dom`
 * The `react-dom` library is used to manipulate the dom.
 * It includes `ReactDOM.render()` to render the component, `ReactDOM.hydrate()` for server side rendering (SSR)
 * We need this library when we render the react component on the browser, it handles the interaction between `react` & `DOM`
+* Why there are two files and not combined in one file? The reason is react is also used in react native.
 
+## 5. First Script
+* Here the createElement is creating the h1 element with text
+* Then we are creating the root element and then rendering the element on the root.
+```js
+ <script>
+   <div id="root"></div>
+   const heading = React.createElement('h1', {}, 'Hello React');
+   const root = ReactDOM.createRoot(document.getElementById('root'));
+   root.render(heading);
+  </script>
+```
