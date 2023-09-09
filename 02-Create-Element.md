@@ -1,7 +1,7 @@
-# A. React.createElement
+# 1. React.createElement
 `React.createElement` is a fundamental function in the React library that is used to create React elements. 
 
-### 1. Inputs
+### i. Inputs
 It takes three arguments `type`, `config`, and `children`
 * type: 
   * It represents the type of the element we want to create. 
@@ -15,7 +15,7 @@ It takes three arguments `type`, `config`, and `children`
 * children: 
   * The child elements or content that you want to nest within the created element.
 
-### 2. Example
+### ii. Example
 * `div` is the type argument, indicating that we want to create an HTML `<div>` element.
 * `{ className: 'my-class' }` is the props argument, specifying the `className` property with the value `'my-class'`.
 * `'Hello, React!'` is the children argument, representing the content inside the `<div>` element.
@@ -23,7 +23,7 @@ It takes three arguments `type`, `config`, and `children`
 const element = React.createElement('div', { className: 'my-class' }, 'Hello, React!');
 ```
 
-### 3. The Javascript Object (that's returned)
+### iii. The Javascript Object (that's returned)
 The `React.createElement` function returns a `JavaScript object` representing the React element
 * which can then be used in the React application to build and update the virtual DOM.
 * The JavaScript object created by `React.createElement` for the above code would look like this
@@ -44,7 +44,7 @@ const element = {
 };
 ```
 
-# B. Modern Approach 
+# 2. Modern Approach 
 The modern approach creating element is `JSX`
 * Just imagine how messed up it will look to create a nested html code using React.createElement
 * So the React.createElement is not used directly & JSX syntax is used.
@@ -56,7 +56,7 @@ const element = <div className="my-class">Hello, React!</div>;
 * Both approaches are same however JSX is more readable and convenient.
 * Behind the scenes, JSX is transformed into React.createElement calls during the build process.
 
-# C. createElement (deep dive)
+# 3. createElement (deep dive)
 * The createElement takes three arguments `type`, `config`, and `children`
 * Inside the function, it initializes several variables for `props`, `key`, `ref`, `self`, and `source`.
 * It checks if the config object is provided and processes it if it exists.
@@ -173,9 +173,9 @@ function createElement(type, config, children) {
 }
 ```
 
-# D. ReactElement
+# 4. ReactElement
 
-### Arguments
+### i. Arguments
 It takes several arguments:
 * `type`: The type of the React element. This can be a string representing an HTML tag (e.g., 'div') or a reference to a React component.
 * `key`: A key used to uniquely identify this element among its siblings.
@@ -185,7 +185,7 @@ It takes several arguments:
 * `owner`: The component that is responsible for creating this element.
 * `props`: An object containing the properties and values that should be passed to the element.
 
-### Element Object
+### ii. Element Object
 Inside the function, it creates an object called element with several properties:
 
 * `$$typeof`: 
@@ -197,7 +197,7 @@ Inside the function, it creates an object called element with several properties
 * props: The props argument passed to the function.
 * _owner: The owner argument passed to the function.
 
-### Additional properties/configuration
+### iii. Additional properties/configuration
 Inside a development environment (indicated by the {} block with comments)
 * additional properties and configurations are added to the element object for debugging and validation purposes:
 * `_store`: An empty object used to store validation-related information.
@@ -205,7 +205,7 @@ Inside a development environment (indicated by the {} block with comments)
 * `_self`: A property containing the self argument passed to the function.
 * `_source`: A property containing the source argument passed to the function.
 
-### Making it Immutable
+### iv. Making it Immutable
 If the `Object.freeze` method is available in the environment
 * It is used to freeze both the props object and the entire element object. 
 * Freezing objects makes them `immutable`, which is useful for ensuring that React elements and their props cannot be modified accidentally.
@@ -269,7 +269,7 @@ var ReactElement = function (type, key, ref, self, source, owner, props) {
 * This object represents a React element and will be used within the React framework to build and update the virtual DOM, 
 * which ultimately gets rendered to the actual DOM in a React application.
 
-# E. Summary
+# 5. Summary
 Basically the JSX is transformed to React.createElement that returns a ReactElement in the form of Javascript object
 ```console
 JSX ---> React.createElement  ---> ReactElement --> javascriptObject
