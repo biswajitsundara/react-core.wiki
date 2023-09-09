@@ -1,19 +1,48 @@
-## 1. React.createElement
+# React.createElement
 `React.createElement` is a fundamental function in the React library that is used to create React elements. 
-* It takes three arguments `type`, `config`, and `children`
-  * type: 
-    * It represents the type of the element we want to create. 
-    * It can be either `string`  or `reference` to a React component.
-    * If we provide a string, it represents an HTML or DOM element (e.g., 'div', 'span', 'input') that we want to create.
-    * If we provide a reference to a custom React component, it creates an instance of that component.
-  * config: 
-    * This is also called props, an object containing the properties (or props) and their values that we want to pass to the element or component.
-    * An optional configuration `object` that may contain properties like ref, key, and other custom props.
-    * E.g {id:'name'}, {classname: 'my-class}
-  * children: 
-    * The child elements or content that you want to nest within the created element.
 
+### 1. Inputs
+It takes three arguments `type`, `config`, and `children`
+* type: 
+  * It represents the type of the element we want to create. 
+  * It can be either `string`  or `reference` to a React component.
+  * If we provide a string, it represents an HTML or DOM element (e.g., 'div', 'span', 'input') that we want to create.
+  * If we provide a reference to a custom React component, it creates an instance of that component.
+* config: 
+  * This is also called props, an object containing the properties (or props) and their values that we want to pass to the element or component.
+  * An optional configuration `object` that may contain properties like ref, key, and other custom props.
+  * E.g {id:'name'}, {classname: 'my-class}
+* children: 
+  * The child elements or content that you want to nest within the created element.
 
+### 2. Example
+* `div` is the type argument, indicating that we want to create an HTML `<div>` element.
+* `{ className: 'my-class' }` is the props argument, specifying the `className` property with the value `'my-class'`.
+* `'Hello, React!'` is the children argument, representing the content inside the `<div>` element.
+```js
+const element = React.createElement('div', { className: 'my-class' }, 'Hello, React!');
+```
+
+### 3. The Javascript Object (that's returned)
+The `React.createElement` function returns a `JavaScript object` representing the React element
+* which can then be used in the React application to build and update the virtual DOM.
+* The JavaScript object created by `React.createElement` for the above code would look like this
+```js
+const element = {
+  $$typeof: Symbol.for('react.element'), // A special symbol representing a React element
+  type: 'div',                            // The type of the element ('div' in this case)
+  key: null,                               // Key (null in this case)
+  ref: null,                               // Ref (null in this case)
+  props: {
+    className: 'my-class',                // Props (specified in the second argument)
+    children: 'Hello, React!'             // Children (specified as the third argument)
+  },
+  _owner: null                            // The component responsible for creating this element
+  _store: {validated: false}
+  _source: null
+  _self: null
+};
+```
 
 * Inside the function, it initializes several variables for `props`, `key`, `ref`, `self`, and `source`.
 * It checks if the config object is provided and processes it if it exists.
