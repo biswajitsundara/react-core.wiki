@@ -1,5 +1,10 @@
 There are two parts, first react will `create the root` & then `render` the app component.
 
+### Philosophy
+React's philosophy is to update the DOM using javascript
+* React element is nothing but a javascript object
+* props = children + attributes
+
 ## 1. ReactDOM.createRoot
 * It's a function provided by the React library (react-dom library)
 * It allows us to create a new `root` for our React application.
@@ -119,5 +124,8 @@ const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(<HeadingComponent3 />);
 ```
 
-## 4. Old Approach
-Earlier we were doing `ReactDOM.render(<App />)`
+## 4. Summary
+* The old approach - Earlier we were doing `ReactDOM.render(<App />)`
+* The `render` method takes the javascript object (React Element)  & convert it to html tags and put it in DOM
+* Never think React.createElement creates HTML , NO it doesn't
+* It creates javascript object, while rendering it converts to HTML
