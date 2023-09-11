@@ -29,3 +29,19 @@ React is a library, which means that building a production-ready application sol
 * Here the flag `-D` installs the package as dev dependency.
 
 ## 5. Difference between Dev dependency & normal dependency?
+`devDependencies` are used for development, testing, and building the project. `dependencies` are used for the production runtime of the application.
+
+### DevDependencies
+* `DevDependencies` are packages that are required during the development and testing phases of a project 
+* but are not needed when the application is running in production.
+* Typical examples of devDependencies include testing frameworks (e.g., Jest, Mocha), 
+* build tools (e.g., Webpack, Babel, Parcel), code linters, development server tools, 
+* and other utilities used for development, debugging, and building the project.
+* Usually installed by command `npm install --save-dev` or `npm i -D`
+
+### Dependencies
+* dependencies are packages that application depends on to work properly in a production environment 
+* These packages are used by the application when it's deployed and running in a production server.
+* Dependencies typically include libraries and modules that provide core functionality to the application, 
+* Such as web frameworks `Express`, database connectors `mongoose`, and other runtime dependencies.
+* Installed using the `npm install` command, and they are listed in the `dependencies` section of the package.json file.
