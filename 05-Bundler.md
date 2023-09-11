@@ -76,3 +76,22 @@ The caret (^) and tilde (~) symbols are used to define version ranges for depend
   * This ensures that all team members and environments install the same versions of dependencies.
   * If we use `npm ci` or `npm clean install` it will install from package.lock. json instead of npm cache.
 
+### Version Resolution: 
+* When we specify a dependency in `package.json` file without pinning it to a specific version (e.g., "express": "^4.17.1")
+* npm will use the `package-lock.json` file to resolve and install a specific version of that dependency. 
+* This prevents unexpected updates to dependencies that could break your application.
+
+### Deterministic Builds: 
+* The package-lock.json file contributes to `deterministic` builds, 
+* which means that every time we install dependencies on a different machine or at a different time, 
+* we will get the same set of dependency versions, ensuring consistency in your project.
+
+### Security and Integrity: 
+* The package-lock.json file also includes checksums and integrity hashes for each package, 
+* providing a level of security by verifying that the package contents haven't been tampered with or corrupted.
+
+### Automatic Updates: 
+* When we modify our package.json to update a package's version range (e.g., "express": "^4.17.2"), 
+* running npm install will automatically update the package-lock.json file to reflect the new version.
+
+To summarize the package.lock.json will have exact versions for the dependencies and ensures the exact same version that we are using in our local is used in production when we deploy so there won't be any gap. It also downloads the other packages on which our main package is dependent. This is called transitive dependency. Everyone in the team needs to use the same version, so package.lock.json must be comitted to the git repo.
