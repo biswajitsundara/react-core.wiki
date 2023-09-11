@@ -1,6 +1,6 @@
 There are two parts, first react will `create the root` & then `render` the app component.
 
-### Philosophy
+
 React's philosophy is to update the DOM using javascript
 * React element is nothing but a javascript object
 * props = children + attributes
@@ -128,8 +128,37 @@ parentDiv = React.createElement(...)
 ReactDOM.render(parentDiv, document.getElementById("root"));
 ```
 
-## 4. Summary
+## 4. How does Render update?
+* Let's say we have something inside `root` element, what will happen during render.
+* This will be replaced by `root.render` react will replace and not append.
+```html
+<div id='root'>
+   <h1>xzczxcz</h1>
+   <p>zxczxcz</p>
+</div>
+```
+* What will happen if we have something before & after root
+* The header and footer will be there. Only the div id='root' will be replaced.
+```html
+<h1>Header</h1>
+<div id='root'>
+   <h1>xzczxcz</h1>
+   <p>zxczxcz</p>
+</div>
+<h1>Footer</h1>
+```
+* So React can be applied to a portion of the web page only header, footer etc.
+```js
+const header = ReactDOM.createRoot(document.getElementById("header"));
+header.render(navBar);
+```
+
+## 5. Summary
 * The old approach - Earlier we were doing `ReactDOM.render(<App />)`
 * The `render` method takes the javascript object (React Element)  & convert it to html tags and put it in DOM
 * Never think React.createElement creates HTML , NO it doesn't
 * It creates javascript object, while rendering it converts to HTML
+* React is a library & not a framework, so it can be used along with other frameworks.
+* If we change the order of files, If we move App.js, react scripts up & down we might encounter error
+* The React scripts should load first, then our App.js, so it will understand React
+* Explore what is cross orgin that we are using with react cdn scripts.
