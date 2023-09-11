@@ -45,3 +45,34 @@ React is a library, which means that building a production-ready application sol
 * Dependencies typically include libraries and modules that provide core functionality to the application, 
 * Such as web frameworks `Express`, database connectors `mongoose`, and other runtime dependencies.
 * Installed using the `npm install` command, and they are listed in the `dependencies` section of the package.json file.
+
+## 6. Difference between ^ and ~
+The caret (^) and tilde (~) symbols are used to define version ranges for dependencies. 
+* They provide a way to specify which versions of a package are acceptable for your project.
+* We can also remove `^ or ~` and keep only 2.8.3, it will always be 2.8.3
+* Generally `^` is recommended however ~ will be useful when we want to ensure compatibility for bug fixes etc.
+
+### Caret (^)
+  * The caret symbol (^) allows for flexible versioning of dependencies.
+  * Accepts any version greater than or equal to the specified version but less than the next major version.
+  * E.g if we specify `^2.0.0`, it means we are okay with versions 2.0.0 to 2.9.9 but not 3.0.0.
+  * Basically it updates automatically to minor versions (e.g 2.8.3 --> to 2.8.4)
+  * "^2.0.0" allows versions like 2.0.0, 2.1.0, 2.1.1, but not 3.0.0.
+
+### Tilde (~):
+* The tilde symbol (~) is used for more restrictive versioning.
+* Accepts any version greater than or equal to the specified version but less than the next minor version (including patch releases).
+* If we specify "~1.2.3", it means we are okay with versions starting from 1.2.3 up to, but not including, 1.3.0.
+* "~1.2.3" allows versions like 1.2.3, 1.2.4, 1.2.5, but not 1.3.0.
+
+## Package.lock.json
+* The `package-lock.json` file is used to lock down the specific versions of dependencies that our project uses.
+* It was introduced to address the problem of "dependency hell,"
+* where different developers or environments could potentially install slightly different versions of your project's dependencies, leading to compatibility and stability issues.
+
+### Dependency Locking: 
+  * The package-lock.json file serves as a manifest that records the exact versions of every package and its sub-dependencies 
+  * that were installed when we run `npm install` 
+  * This ensures that all team members and environments install the same versions of dependencies.
+  * If we use `npm ci` or `npm clean install` it will install from package.lock. json instead of npm cache.
+
