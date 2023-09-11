@@ -27,6 +27,7 @@ React is a library, which means that building a production-ready application sol
 * We need a bundler to bundle (optimize the code & package) our react application.
 * Install the package `npm i -D parcel`
 * Here the flag `-D` installs the package as dev dependency.
+* We install it as dev dependency because we don't need parcel in production
 
 ## 5. Difference between Dev dependency & normal dependency?
 `devDependencies` are used for development, testing, and building the project. `dependencies` are used for the production runtime of the application.
@@ -95,3 +96,11 @@ The caret (^) and tilde (~) symbols are used to define version ranges for depend
 * running npm install will automatically update the package-lock.json file to reflect the new version.
 
 To summarize the package.lock.json will have exact versions for the dependencies and ensures the exact same version that we are using in our local is used in production when we deploy so there won't be any gap. It also downloads the other packages on which our main package is dependent. This is called transitive dependency. Everyone in the team needs to use the same version, so package.lock.json must be comitted to the git repo.
+
+## Node_Modules
+* We will notice all packages are installed under node_modules.
+* Every package mantains it's own `package.json` file
+* If we go to node_modules and check parcel, it will have it's own package.json file.
+* we will see the dependency & dev dependency for the parcel package.
+* Don't commit node_modules folder to git, as we can `regenerate` it from package.json
+* Add this in the `.gitignore`
