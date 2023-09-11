@@ -122,6 +122,10 @@ export interface Root {
 ```js
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(<HeadingComponent3 />);
+
+or
+parentDiv = React.createElement(...)
+ReactDOM.render(parentDiv, document.getElementById("root"));
 ```
 
 ## 4. Summary
