@@ -145,6 +145,8 @@ We can specify which browsers are supported by our App.
 * If it's a govt website then it should support old browsers also.
 
 
+React doesn't make the app faster, it's the bundler Parcel or anything else that uses tree shaking, minification etc to make the react app faster.
+
 ## Reference 
 * https://parceljs.org/
 * https://browserslist.dev/?q=bGFzdCAyIHZlcnNpb25z
