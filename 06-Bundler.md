@@ -21,3 +21,11 @@ React is a library, which means that building a production-ready application sol
 * Here the flag `-D` installs the package as dev dependency.
 * We install it as dev dependency because we don't need parcel in production
 
+## 4. Install React
+* install react `npm i react`
+* install react dom `npm i react-dom`
+* We install it as dependency because we would need react in production.
+
+## 5. Igniting our App
+* start the server `npx parcel index.html`
+* npx means execute the package
