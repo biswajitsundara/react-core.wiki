@@ -29,3 +29,78 @@ React is a library, which means that building a production-ready application sol
 ## 5. Igniting our App
 * start the server `npx parcel index.html`
 * npx means execute the package
+
+## 6. Parcel
+#### Development Server:
+* Parcel builds our web application and provides a built-in development server 
+* that allows us to view and interact with the application locally during the development process.
+
+#### Auto Refresh:
+* During development, when we change our code in the file & save, it reflects in the UI instantly.
+* Parcel updates the application in the browser without needing a page refresh
+* Parcel does it using HMR (Hot module replacement) in the development server
+* There's a file watching algorithm (written in C++) used to track changes
+* If there's a change, when we save, it builds again automatically and updates the UI
+* This improves the developer experience.
+
+#### Faster Builds
+* When we trigger a parcel build, it creates `.parcel-cache` folder
+* Parcel caches the binary files in this folder
+* So the subsequent builds will be faster due to this cache.
+* We can save files again and again and watch in the terminal the time it takes to build
+* We can delete the `.parcel-cache` folder, it will regenerate again in the next build.
+
+#### Image Optimization
+* When we import images into your JavaScript or HTML files using import statements or src attributes, 
+* Parcel automatically detects these images during the build process. 
+* Then it optimize images to reduce their file sizes.
+* Parcel uses image compression techniques to reduce the size of the images. 
+* Lossy compression may reduce image quality slightly, but it tries to balance between image quality and file size reduction.
+* After optimization, Parcel generates smaller, optimized image files. 
+* These optimized images are used in our final bundled application
+
+#### Minification
+* Minification is the process of reducing the size of code files (usually JavaScript and CSS)
+* Removes comments, whitespace, and unnecessary characters, as well as shortening variable and function names without changing the code's behavior.
+* This results in a smaller JavaScript/CSS bundle that can be downloaded and parsed by browsers more quickly.
+* The primary goal of minification is to reduce the file size of code to improve website performance by decreasing download times.
+* Usually HTML files are not minified, we need additional plugin to do so.
+
+#### Bundling
+* Bundling refers to the process of taking various source files, such as JavaScript, CSS, HTML, and other assets, 
+* and combining them into a smaller number of optimized files that are easier for web browsers to load and interpret. 
+* `Entry points` - typically web apps have one more entry points, which are the main files that are loaded initially when a user visits your website. 
+* Automatically scans these entry points and identifies `their dependencies`. Dependencies are files that are imported or referenced from the entry points. These can include other JavaScript modules, CSS files, images, fonts, and more.
+* Parcel `bundles` all the dependencies and the entry point files into a smaller number of output files. For JavaScript, this often means combining multiple files into a single bundle. The bundling process may also involve code transformation and optimization, such as minification and tree shaking, to remove unused code.
+* Parcel can apply various `optimizations` during the bundling process to make the resulting files as small and efficient as possible. This includes techniques like minification (removing unnecessary characters), tree shaking (eliminating unused code), and code splitting (creating separate bundles for different parts of the application).
+* Parcel can also handle static assets like images, fonts, and videos. These assets are optimized and bundled as part of the build process
+* After bundling and optimization, Parcel generates a set of output files that you can deploy to a web server. These files are typically placed in a dist or build directory, and they represent the final, production-ready version of your web application.
+* Parcel can create different bundles for `development` and `production`. During development, it may include features like source maps and hot module replacement (HMR) to aid in debugging. For production, it applies additional optimizations to create smaller and more efficient bundles.
+
+#### Differential Bundling
+* Different bundles for different type of browsers like modern browser & legacy older browsers etc.
+* It involves sending multiple versions of your code to different targets, allowing the browser to decide which one to download.
+* Modern browsers support advanced JavaScript syntax like classes, arrow functions, async/await, and more, in addition to import and export syntax.
+* Instead of transpiling modern syntax to older JavaScript versions, shipping it directly can reduce bundle sizes and improve load times.
+* Parcel automatically generates native ES modules for modern browsers and provides fallback classic scripts for older browsers. 
+* This approach drastically reduces bundle sizes for the majority of users by shipping modern syntax instead of transpiling to ES5.
+
+#### Automatic code splitting
+* Parcel supports code splitting without requiring manual configuration.
+* Code splitting helps break your app into smaller bundles for faster loading by loading and caching them in parallel.
+* The dynamic import() syntax, which functions as a regular import statement but returns a promise, is used to regulate code splitting. 
+* This indicates that the module can be loaded asynchronously.
+
+#### HTTP /HTTPS
+* Parcel supports both HTTP, HTTPS (essential for secure communication between the client's browser and the server)
+* It can serve your application over HTTPS during development. 
+* Parcel can generate self-signed SSL/TLS certificates automatically for local development. 
+* These certificates are used to encrypt data transmitted between the server and the client. 
+* They are valid for local development but not suitable for production use.
+* We can use the `--https flag` to start the server with HTTPS support. `parcel serve index.html --https`
+* It's important to note that while Parcel provides convenient HTTPS support for development, 
+* for production deployment, we should obtain a valid SSL/TLS certificate from a trusted certificate authority (CA) 
+* and configure your production web server to use it for HTTPS.
+
+#### Error & Diagnostic information
+
