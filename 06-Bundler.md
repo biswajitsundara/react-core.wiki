@@ -105,7 +105,7 @@ React is a library, which means that building a production-ready application sol
 #### Error & Diagnostic information
 
 
-## Parcel Build
+## 7. Parcel Build
 Parcel provides different builds for development and production.
 * For building use the command `npx parcel build index.html`
 
@@ -124,8 +124,26 @@ Parcel provides different builds for development and production.
 * Caching: Parcel generates unique file names for bundles and assets in production builds, allowing browsers to cache them effectively. This reduces the need for users to re-download assets on subsequent visits.
 * Error Handling: Production builds may include error handling that's more user-friendly and secure, preventing sensitive information from being exposed in error messages.
 * From `package.json` remove the main: index.js file as it will conflict with parcel build.
+* In the package.json it says the entry point is index.js, when we execute the parcel build command we say index.html is our entry point so it conflicts.
 * Delete the dist folder if it exists
 * It will take more time than the dev builds as it will minify & compress things.
+* The `dist` folder will have the production ready code to be deployed to prod server.
+
+## 8. Browser Support
+We can specify which browsers are supported by our App.
+* browserlist package is already part of Parcel that helps us doing that.
+* It needs some configuration though on `package.json` file
+* The below configuration will ensure last 2 versions of chrome & firefox are supported.
+```console
+"browserlist": [
+    "last 2 Chrome version",
+    "last 2 Firefox version"
+  ]
+```
+* It might work in other browsers, however if we specify then definitely it will support
+* Go to browserlist site and check which versions cover what percentage of users
+* If it's a govt website then it should support old browsers also.
+
 
 ## Reference 
 * https://parceljs.org/
