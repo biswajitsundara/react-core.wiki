@@ -9,7 +9,7 @@
 ## 2. Difference between Dev dependency & normal dependency?
 devDependencies are used for `development`, testing, and building the project. dependencies are used for the `production` runtime of the application.
 
-### DevDependencies
+#### DevDependencies
 * `DevDependencies` are packages that are required during the development and testing phases of a project 
 * but are not needed when the application is running in production.
 * Typical examples of devDependencies include testing frameworks (e.g., Jest, Mocha), 
@@ -17,7 +17,7 @@ devDependencies are used for `development`, testing, and building the project. d
 * and other utilities used for development, debugging, and building the project.
 * Usually installed by command `npm install --save-dev` or `npm i -D`
 
-### Dependencies
+#### Dependencies
 * dependencies are packages that application depends on to work properly in a production environment 
 * These packages are used by the application when it's deployed and running in a production server.
 * Dependencies typically include libraries and modules that provide core functionality to the application, 
@@ -30,14 +30,14 @@ The caret (^) and tilde (~) symbols are used to define version ranges for depend
 * We can also remove `^ or ~` and keep only 2.8.3, it will always be 2.8.3
 * Generally `^` is recommended however ~ will be useful when we want to ensure compatibility for bug fixes etc.
 
-### Caret (^)
+#### Caret (^)
   * The caret symbol (^) allows for flexible versioning of dependencies.
   * Accepts any version greater than or equal to the specified version but less than the next major version.
   * E.g if we specify `^2.0.0`, it means we are okay with versions 2.0.0 to 2.9.9 but not 3.0.0.
   * Basically it updates automatically to minor versions (e.g 2.8.3 --> to 2.8.4)
   * "^2.0.0" allows versions like 2.0.0, 2.1.0, 2.1.1, but not 3.0.0.
 
-### Tilde (~):
+#### Tilde (~):
 * The tilde symbol (~) is used for more restrictive versioning.
 * Accepts any version greater than or equal to the specified version but less than the next minor version (including patch releases).
 * If we specify "~1.2.3", it means we are okay with versions starting from 1.2.3 up to, but not including, 1.3.0.
@@ -48,27 +48,27 @@ The caret (^) and tilde (~) symbols are used to define version ranges for depend
 * It was introduced to address the problem of "dependency hell,"
 * where different developers or environments could potentially install slightly different versions of your project's dependencies, leading to compatibility and stability issues.
 
-### Dependency Locking: 
+#### Dependency Locking: 
   * The package-lock.json file serves as a manifest that records the exact versions of every package and its sub-dependencies 
   * that were installed when we run `npm install` 
   * This ensures that all team members and environments install the same versions of dependencies.
   * If we use `npm ci` or `npm clean install` it will install from package.lock. json instead of npm cache.
 
-### Version Resolution: 
+#### Version Resolution: 
 * When we specify a dependency in `package.json` file without pinning it to a specific version (e.g., "express": "^4.17.1")
 * npm will use the `package-lock.json` file to resolve and install a specific version of that dependency. 
 * This prevents unexpected updates to dependencies that could break your application.
 
-### Deterministic Builds: 
+#### Deterministic Builds: 
 * The package-lock.json file contributes to `deterministic` builds, 
 * which means that every time we install dependencies on a different machine or at a different time, 
 * we will get the same set of dependency versions, ensuring consistency in your project.
 
-### Security and Integrity: 
+#### Security and Integrity: 
 * The package-lock.json file also includes checksums and integrity hashes for each package, 
 * providing a level of security by verifying that the package contents haven't been tampered with or corrupted.
 
-### Automatic Updates: 
+#### Automatic Updates: 
 * When we modify our package.json to update a package's version range (e.g., "express": "^4.17.2"), 
 * running npm install will automatically update the package-lock.json file to reflect the new version.
 
@@ -81,3 +81,7 @@ To summarize the package.lock.json will have exact versions for the dependencies
 * we will see the dependency & dev dependency for the parcel package.
 * Don't commit node_modules folder to git, as we can `regenerate` it from package.json
 * Add this in the `.gitignore`
+
+## 6. Git ignore
+* Don't commit these directories to git `node_modules`, `.parcel_cache`, `dist`
+* create a `.gitignore` file and add these to the file.
