@@ -104,3 +104,29 @@ React is a library, which means that building a production-ready application sol
 
 #### Error & Diagnostic information
 
+
+## Parcel Build
+Parcel provides different builds for development and production.
+* For building use the command `npx parcel build index.html`
+
+#### Development Build:
+* Parcel generates `source maps` for your code, which are essential for debugging. Source maps allow you to map minified and bundled code back to your original source code, making it easier to identify issues in your code.
+* Development builds often include `verbose logging` and error messages to help you identify and fix issues during development.
+* `No Code optimization`, minification and tree shaking are usually turned off in development builds. This keeps your code more readable and makes debugging easier.
+* Includes HMR support that allows to see immediate updates in the browser as you make changes to your code
+* No Asset compression, image optimization is disabled entirely in development builds to save time during the build process.
+
+#### Production Build:
+* Production builds are optimized for performance and efficiency. 
+* Parcel applies aggressive code minification, tree shaking, and other optimizations to reduce bundle sizes and improve load times.
+* To reduce bundle size and protect our source code, source maps are typically disabled in production builds. 
+* Minified CSS and JavaScript, Optimized Assets (images, font, video)
+* Caching: Parcel generates unique file names for bundles and assets in production builds, allowing browsers to cache them effectively. This reduces the need for users to re-download assets on subsequent visits.
+* Error Handling: Production builds may include error handling that's more user-friendly and secure, preventing sensitive information from being exposed in error messages.
+* From `package.json` remove the main: index.js file as it will conflict with parcel build.
+* Delete the dist folder if it exists
+* It will take more time than the dev builds as it will minify & compress things.
+
+## Reference 
+* https://parceljs.org/
+* https://browserslist.dev/?q=bGFzdCAyIHZlcnNpb25z
