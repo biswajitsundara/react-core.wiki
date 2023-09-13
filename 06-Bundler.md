@@ -102,8 +102,43 @@ React is a library, which means that building a production-ready application sol
 * for production deployment, we should obtain a valid SSL/TLS certificate from a trusted certificate authority (CA) 
 * and configure your production web server to use it for HTTPS.
 
-#### Error & Diagnostic information
+#### Content Hashing
+* It's a technique to verify the integrity of the assets, ensuring they haven't been tampered with during transmission or storage.
+* During the bundling process, Parcel calculates a hash for each asset it bundles. 
+* This hash is typically based on the content of the asset, and it serves as a unique identifier for that version of the asset.
+* Parcel often renames the bundled assets with their hash values. This is done to ensure that if the content of an asset changes, its hash will change as well, and the browser will fetch the updated asset instead of using a cached version.
+* In the HTML file(s), Parcel injects references to these hashed asset files. For example, the HTML might include links to hashed CSS and script files. This ensures that our web application loads the correct, up-to-date assets.
+* By renaming assets and updating HTML references with the hash values, Parcel effectively implements a form of cache busting. Browsers are less likely to cache these assets indefinitely since the filenames change whenever the content changes.
+* When a user accesses your React app, their browser fetches the HTML file and, in turn, requests the bundled assets with the hash values. Once the assets are downloaded, the browser can recalculate the hash of each asset to ensure it matches the expected hash mentioned in the HTML. If the hash doesn't match, it indicates potential tampering, and the browser will not trust the asset.
+* This technique helps ensure the security and integrity of your application, as it prevents browsers from using outdated or tampered assets.
 
+#### Tree Shaking Algorithm
+* Parcel utilizes tree shaking as part of its optimization process. 
+* Tree shaking is a dead code elimination technique that helps remove unused or "dead" code from your JavaScript bundles to make them smaller and more efficient. 
+* The goal is to reduce the size of the final bundle that's delivered to the client.
+* When Parcel processes your JavaScript code, it performs `static analysis` to determine which parts of your code are reachable and which are not. It starts from the entry point(s) of your application and traces the dependencies of each module.
+* Code that is explicitly exported (e.g., functions, classes, variables) in your modules is considered as "live" or reachable code. These exports are marked as such during the analysis.
+* Code that is not explicitly exported or not used as a dependency by any other part of your application is considered "dead." Parcel's tree shaking algorithm identifies and eliminates these dead code paths.
+* Once the dead code is removed, Parcel proceeds with minification and bundling. It generates a smaller bundle with only the live, necessary code.
+* Keep in mind that for tree shaking to work effectively, your JavaScript code should be written in a way that allows for static analysis. 
+* This means that imports and exports should be statically analyzable, and there should be no dynamic or conditional imports that hinder the tree shaking process.
+
+#### Error & Diagnostic information
+* Parcel provides error and diagnostic information to help developers identify and address issues in their projects. 
+* When something goes wrong during the build process or while bundling your project, Parcel.js generates error messages that provide details about the issue. These error messages are typically displayed in the terminal or command prompt, making it clear what caused the problem.
+* In addition to error messages, Parcel.js may also provide diagnostic information, which includes warnings, notices, and suggestions. These diagnostics are not necessarily critical errors but are meant to inform you about potential issues or best practices.
+* Parcel.js formats error and diagnostic messages to be human-readable and informative. They often include information about the file and line number where the issue occurred, a description of the problem, and sometimes suggestions for how to fix it.
+* We can configure Parcel.js to log error and diagnostic information to files, making it easier to review and analyze issues, especially in larger projects or continuous integration (CI) pipelines.
+```js
+//Sample error
+Error: Cannot find module './myModule.js' from '/path/to/project'
+    at resolve (/path/to/project/node_modules/parcel-bundler/src/Resolver.js:101:15)
+    at onResolve (/path/to/project/node_modules/parcel-bundler/src/WorkerAPI.js:190:15)
+    at processTicksAndRejections (internal/process/task_queues.js:95:5)
+
+//Diagnostic information
+Warning: The 'esmodule' target is deprecated. Consider using 'browser' or 'module' instead.
+```
 
 ## 7. Parcel Build
 Parcel provides different builds for development and production.
