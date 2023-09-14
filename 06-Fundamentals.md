@@ -89,6 +89,33 @@ const HeadingComponent = () => (
 * The JSX won't allow, as it sanitizes the data before executing the code
 * we can call component function directly also `{HeadingComponent()}`
 * JSX makes the react code readable.
+```js
+const number = 1000;
+const elem = <span>hey</span>
+<h1>{number}</h1>;
+<p>console.log('abc')</p>
+<div>{elem}</div>
+{func()}
+```
+
+## Component Composition
+* When we have component inside component that's called component composition
+```js
+//One component
+const Title = () => {
+  return <h1>Title</h1>;
+};
+
+// React Component
+const HeadingComponent = () => {
+  return (
+    <div>
+      <Title />
+      <h1>Hello World</h1>;
+    </div>
+  );
+};
+```
 
 ## Reference
 * Explore Babel
