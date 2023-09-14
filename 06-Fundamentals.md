@@ -43,9 +43,13 @@ const heading = <h1 id="heading">Hello</h1>
 * JSX is transpiled to Javascript -> before it reaches to the browser
 * Parcel does this for us (the babel is transpiling the code)
 * Babel converts from JSX to JS
-* `JSX ---> converts to React.createElement ---> Converts to Object --> Renders`
+* `JSX ===> converts to React.createElement ===> Converts to Object --> Renders`
+* Go to Babel website and put JSX, we will see React.createElement
 * Babel converts from JSX to React.createElement
 * In JSX, instead of class, we need to use className
 * all attributes should be in camel case. tabIndex etc.
 * if it's in multiple lines, use round brackets `( )`
 
+
+## Reference
+* Explore Babel
