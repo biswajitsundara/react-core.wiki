@@ -86,13 +86,21 @@ or
 ```console
       0                 filter            0
 0  0  0  0  0  0  0      =>            0  0  0
+(old vdom)                             (new vdom)
 ```
 * When we click on the button
 * It will look into the old virtual DOM = 7 nodes
 * And the new virtual DOM = 3 nodes
 * It will calculate the difference (which is deletion of 4 nodes)
+* The `Diffing` algorithm finds the difference between two virtual DOMs
 * Then it will update the actual DOM
 * This reconciliation is introduced in react 16
 * When there's a change in the state variable, it will compare the virtual doms and update the actual dom
 * It's called render cycle.
 * Virtual DOM concept existed before, but react used it and made it popular
+
+## 5. Why react is fast?
+React fibre, it updates only the portion where it has changes.
+* Open the elements panel to observe the DOM
+* When we click the filter button, it will quickly update only the portion where it's required
+* It doesn't re render everything.
