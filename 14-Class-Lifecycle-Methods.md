@@ -62,13 +62,12 @@ class Parent extends React.Component{
 
 export default Parent
 ```
-## 3. componentDidMount
+## 3. componentDidMount (one component)
 * `componentDidMount()` lifecycle method is called after a component has been rendered to the DOM.
 * Here we perform tasks related to DOM manipulation, fetch data from an API.
 * constructor called `->` render called `->` componentDidMount is called.
 * First load the component then API call similar to `useEffect` in functional component
 
-#### One component 
 ```js
 import React from "react";
 
@@ -90,7 +89,8 @@ class MyComponent extends React.Component {
 
 export default MyComponent;
 ```
-#### Parent-Child
+
+## 4. componentDidMount (Parent-Child)
 * The execution flow goes as below.
 > * parent constructor
 > * parent render
@@ -140,4 +140,49 @@ class Parent extends React.Component{
 }
 
 export default Parent
+```
+## 5. componentDidMount (Parent-2Child)
+* Lets say we have two children of the same component
+* We are creating two instances of the same class. Though the class names are same but they are two separate instances.
+* The execution flow will be 
+> * Parent constructor
+> * Parent Render
+> * ChildClass constructor Biswajit
+> * ChildClass render Biswajit
+> * ChildClass constructor Priyanka
+> * ChildClass render Priyanka
+> * ChildClass didMount Biswajit
+> * ChildClass didMount Priyanka
+> * Parent didMount
+* We will observe it starts rendering the second component before calling the didMount for the first component.
+* The reason is, the render phase is batched together for child components.
+* why react batches the render? because in the commit phase we need to update the DOM and it's expensive operation
+* So all the child component renders are batched before it moves to commit phase.
+* Please find more updates here - https://projects.wojtekmaj.pl/react-lifecycle-methods-diagram/
+```js
+import React from "react";
+import MyComponent from "./MyComponent";
+
+class Parent extends React.Component {
+  constructor() {
+    super();
+    console.log("Constructor Called From Parent");
+  }
+
+  componentDidMount() {
+    console.log("Component did mount called from Parent");
+  }
+
+  render() {
+    console.log("Render Called From Parent");
+    return (
+      <>
+        <MyComponent name="Biswajit" />
+        <MyComponent name="Priyanka" />
+      </>
+    );
+  }
+}
+
+export default Parent;
 ```
