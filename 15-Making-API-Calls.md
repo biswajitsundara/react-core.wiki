@@ -93,6 +93,24 @@ componentDidUpdate(prevProps, prevState){
 }
 ```
 
+```js
+//Lets say we have two separate useEffect hook for two different purposes
+useEffect(()=>{
+},[count1])
+
+useEffect(()=>{
+},[count1])
+
+//class component
+componentDidUpdate(prevProps, prevState){
+  if(this.state.count1 !=== prevState.count1 ){
+   }
+
+  if(this.state.count2 !=== prevState.count2 ){
+  }
+}
+```
+
 ## 3. ComponentwillUnmount
 * The `componentWillUnmount` lifecycle method is part of the React class component API
 * It is called just before a component is removed from the DOM (unmounted). 
@@ -100,4 +118,47 @@ componentDidUpdate(prevProps, prevState){
 * That time componentwillunmount will be called.
 * This method is often used to perform cleanup tasks such as canceling network requests, clearing timers, or unsubscribing from event listeners 
 * to prevent memory leaks and ensure that the component doesn't continue to operate after it has been removed from the UI.
+* When we are moving from home to about us page, contact us page we are not actually navigating pages
+* Here pages are not loading only components are loading. 
+* So we will have to cleanup resources when the component goes out
 
+#### The Problem
+* If we go to the Aboutus page for the first time, it will start the timer and print contact us page every second
+* Now if we move to Home Page from About us page, still it will continue printing the statement.
+* That's not correct behavior, we have moved away however it's still doing something that's part of About us page.
+* The situation worsens if we visit About us page again, it will start one more timer.
+* Eventually this will blow up our application after a certain time.
+```js
+class Aboutus extends React.Component{
+  async componentDidMount() {    
+    setInterval(()=>{
+        console.log('Contact us page');
+    },1000)
+  }
+}
+```
+#### The Solution
+```js
+async componentDidMount() {
+    this.timer = setInterval(() => {
+      console.log("Contact us page");
+    }, 1000);
+  }
+
+componentWillUnmount() {
+   clearInterval(this.timer);
+}
+```
+```js
+// The same problem will occur in useEffect also
+// So we need to cleanup in the return function.
+useEffect(()=>{
+    const timer = setInterval(() => {
+        console.log("Contact us page");
+      }, 1000);
+
+    return () =>{
+       clearInterval(timer);
+    }
+  }[]);
+```
