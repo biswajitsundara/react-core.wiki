@@ -162,3 +162,31 @@ useEffect(()=>{
     }
   }[]);
 ```
+
+## Why we can't add async to useEffect but we can add async componentDidupdate etc?
+We cannot directly use `async` with the `useEffect` hook for a couple of reasons
+#### Effect Cleanup
+* `async` functions return a `Promise`, and useEffect expects its cleanup function (if provided) to return either `nothing` or a `function`. 
+* When we return a Promise from an effect function, React doesn't know how to handle it as a cleanup action.
+#### Order of Operations 
+* useEffect is designed to handle side effects, but it needs to be synchronous for scheduling and execution purposes. 
+* If you make it async, it can potentially lead to unpredictable behavior, especially when dealing with updates and unmounting.
+#### Using async code
+* We can still use async inside useEffect with different structure
+* We can have async code within useEffect without directly marking useEffect itself as async.
+```js
+useEffect(() => {
+  const fetchData = async () => {
+    try {
+      const response = await fetch('https://api.example.com/data');
+      const data = await response.json();
+      // Do something with the data
+    } catch (error) {
+      // Handle errors
+    }
+  };
+
+  fetchData();
+}, []);
+``` 
+* `componentDidUpdate` is a class component lifecycle method, and we can make it async because class components have a different execution model than functional components with hooks.
