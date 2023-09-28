@@ -186,3 +186,60 @@ class Parent extends React.Component {
 
 export default Parent;
 ```
+
+## 6. componentDidMount (Parent-2Child with states)
+Lets see how the states work with two children under a parent.
+* So even though we are using two times the same children
+* They are two different instances and the states will work separately.
+* If we increase the counter in one component, it won't impact another.
+```js
+import React from "react";
+
+class MyComponent extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      count: 0,
+    };
+    console.log("Constructor Called For" + this.props.name);
+  }
+
+  componentDidMount() {
+    console.log("Component did mount called For " + this.props.name);
+  }
+
+  render() {
+    console.log("Render Called For " + this.props.name);
+    return (
+      <>
+        <h1>{this.state.count}</h1>
+        <h2>{this.props.name}</h2>
+        <button
+          onClick={() => {
+            this.setState({ count: this.state.count + 1 });
+          }}
+        >
+          Count
+        </button>
+      </>
+    );
+  }
+}
+
+export default MyComponent;
+```
+```js
+import MyComponent from "./MyComponent";
+
+const MyApp = () => {
+  return (
+    <>
+      <MyComponent name={"Biswajit"} />
+      <MyComponent name={"Priyanka"} />
+    </>
+  );
+};
+
+export default MyApp;
+```
+
