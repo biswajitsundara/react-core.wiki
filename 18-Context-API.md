@@ -134,7 +134,7 @@ const AppUpdate = () => {
 
 export default AppUpdate;
 ```
-## Context Scope
+## 3. Context Scope
 The context scope depends on what are the components we are wrapping with the provider
 * This will apply the context value only to the header component
 * All other places the value will be default user.
@@ -148,7 +148,7 @@ The context scope depends on what are the components we are wrapping with the pr
 ```
 * So we can apply the context to the whole app or a small portion of the app.
 
-## Nested Context
+## 4. Nested Context
 * Can we have multiple contexts, nested contexts, the answer is yes.
 * Here the value applied to Header will be 'Priyanka'
 * And the value applied to all other places will be 'Biswajit'
@@ -164,3 +164,98 @@ The context scope depends on what are the components we are wrapping with the pr
       </div>
  </UserContext.Provider>
 ```
+
+## 5. Live Update
+Let's say we have an input box to change the username
+* And we want to display the username in all the components.
+* So we will have to pass the `setUserName` function in the context to other components.
+
+```js
+import { useContext } from "react";
+import UserContext from "./UserContext";
+import "./Style.css";
+
+const Body = () => {
+
+  const {setUserName, loggedInUser} = useContext(UserContext);
+  return (
+    <div className="Body">
+      <p>{`These are the action items for you ${loggedInUser}`}</p>
+      <label htmlFor="">{"Username"}</label>
+      <input type="text" value={loggedInUser} onChange={(e)=> setUserName(e.target.value)}/>
+    </div>
+  );
+};
+
+export default Body;
+```
+```js
+import { useEffect } from "react";
+import UserContext from "./UserContext";
+import { useState } from "react";
+import Header from "./Header";
+import Body from "./Body";
+import SideBar from "./SideBar";
+
+const AppUpdate = () => {
+  const [userName, setUserName] = useState();
+
+  //Authentication
+  useEffect(() => {
+    const data = {
+      name: "Biswajit Sundara",
+    };
+    setUserName(data.name);
+  }, []);
+
+  return (
+    <UserContext.Provider value={{ loggedInUser: userName, setUserName }}>
+      <div className="App">
+        <Header />
+        <SideBar />
+        <Body />
+      </div>
+    </UserContext.Provider>
+  );
+};
+
+export default AppUpdate;
+```
+
+
+```js
+import { useContext } from "react";
+import UserContext from "./UserContext";
+import './Style.css'
+
+const Header = () => {
+  const data = useContext(UserContext);
+
+  return (
+    <div className="header">
+      <h1>{`Hello ${data.loggedInUser}`}</h1>
+    </div>
+  );
+};
+
+export default Header;
+```
+```js
+import "./Style.css";
+import { useContext } from "react";
+import UserContext from "./UserContext";
+
+const SideBar = () => {
+    const data = useContext(UserContext);
+
+  return (
+    <div className="sidebar">
+      <h4>{`Profile`}</h4>
+      <p>{data.loggedInUser}</p>
+    </div>
+  );
+};
+
+export default SideBar;
+```
+
