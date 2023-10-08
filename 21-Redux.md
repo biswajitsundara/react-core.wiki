@@ -10,3 +10,24 @@ Install below two libraries
 * react-redux
 * redux-tool kit
 
+## Difference between Redux & Redux Tool Kit?
+* Redux was more complicated than redux toolkit
+* Redux used to need more packages
+* Redux requires too much boiler plate code
+
+## How does it work?
+#### Updating Data
+* Clicking the "Add" button dispatches an action.
+* This action calls a function (reducer function)
+* The function updates the slice of the store (e.g cart slice)
+#### Reading Data
+* We can read the data from Redux Store (e.g cart slice) using `selector`
+* Then the selector will update the React element like the cart.
+* This selector will subscribe to the store
+* So if the value in store changes, it will pick the changes and update the react elements.
+
+
+
+
+## Reference
+https://redux-toolkit.js.org/
