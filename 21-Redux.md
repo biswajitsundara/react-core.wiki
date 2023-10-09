@@ -7,8 +7,8 @@ Redux is an open-source JavaScript library commonly used for managing the state 
 
 ## How to setup
 Install below two libraries
-* react-redux
-* redux-tool kit
+* react-redux (npm i react-redux)
+* redux-tool kit (npm i @reduxjs/toolkit)
 
 ## Difference between Redux & Redux Tool Kit?
 * Redux was more complicated than redux toolkit
