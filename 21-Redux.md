@@ -5,17 +5,17 @@ Redux is an open-source JavaScript library commonly used for managing the state 
 * Redux can be used together with React & other JavaScript frameworks also like Angular, Vue etc.
 * Redux is not the only state management library, we have so many other libraries, `zustand` is one such popular library.
 
-## How to setup
+## 1. How to setup
 Install below two libraries
 * react-redux (npm i react-redux)
 * redux-tool kit (npm i @reduxjs/toolkit)
 
-## Difference between Redux & Redux Tool Kit?
+## 2. Difference between Redux & Redux Tool Kit?
 * Redux was more complicated than redux toolkit
 * Redux used to need more packages
 * Redux requires too much boiler plate code
 
-## How does it work?
+## 3. How does it work?
 #### Updating Data
 * Clicking the "Add" button dispatches an action.
 * This action calls a function (reducer function)
@@ -26,7 +26,7 @@ Install below two libraries
 * This selector will subscribe to the store
 * So if the value in store changes, it will pick the changes and update the react elements.
 
-
+![](https://github.com/biswajitsundara/react-core/blob/master/docs/redux-img.jpg)
 
 
 ## Reference
