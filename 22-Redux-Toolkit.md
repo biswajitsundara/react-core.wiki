@@ -23,6 +23,7 @@ export default cartSlice.reducer;
 
 ## 2. Configure the Redux store
 * Configure the Redux store using `configureStore`
+* The configure store comes from redux toolkit
 ```js
 import { configureStore } from "@reduxjs/toolkit";
 import cartSlice from "./CartSlice";
@@ -85,6 +86,8 @@ export default Cart;
 ```
 
 ## 5. The App
+* The `Provider` comes from react-redux
+
 ```js
 import ProductList from "./Components/ProductList";
 import Cart from "./Components/Cart";
