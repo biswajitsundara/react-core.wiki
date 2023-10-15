@@ -58,8 +58,36 @@ const cartItems = store.cart.items;
 * Subscribing to the entire store can trigger re-renders for all parts of the store, including unrelated states like authentication.
 * To optimize performance, it's recommended to subscribe only to the specific part of the store that you need.
 
+## 7. Recucers & Reducer
+* In Redux slice often we create smaller reducer functions correspond to different parts of our state or handle specific actions related to that slice. 
+* For example, in a `cartSlice`, we might have separate reducer functions for adding items to the cart, removing items, updating quantities, and more. 
+* Each of these functions handles a specific piece of the cart state.
+* So in the cartslice we have the key `reducers`
+* While exporting we export as reducer e.g `cartSlice.reducer`
+* `createSlice` generates an object with a reducer property that holds the combined reducer function for all the smaller reducer functions defined in your slice.
+```console
+//This will print an object where reducer is a key
+console.log(cartSlice)
 
-
+//This will print a function
+console.log(cartSlice.reducer)
+ƒ (state, action) {
+      if (!_reducer) _reducer = buildReducer();
+         return _reducer(state, action);
+}
+```
+* In Redux store configuration, we typically use the reducer key to specify the root reducer for your application. 
+* The reducer should be the combined reducer that includes all the reducer functions from various slices in your application.
+```js
+const store = configureStore({
+  reducer: {
+    cart: cartReducer, // Add the cart reducer to the store
+    // Other reducers...
+  },
+});
+```
+* Here `cartReducer` from cartSlice is used as one of the reducers in the Redux store. 
+* This setup allows the store to handle actions related to the cart state using the cartReducer.
 
 ## Reference
 https://redux-toolkit.js.org/
